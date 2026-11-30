@@ -1,24 +1,16 @@
-
-name: My First GitHub Actions Workflow
+name: Quick Check
 
 on:
   push:
-    branches:
-      - main
+    branches: [ "main" ]
+  workflow_dispatch: # Lets you click "Run workflow" manually in the Actions tab
 
 jobs:
-  demo:
+  hello-world:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Welcome Message
-        run: echo "Hello from GitHub Actions!"
+      - name: Check out code
+        uses: actions/checkout@v4
 
-      - name: Show Current Date
-        run: date
-
-      - name: Show Repository
-        run: echo "Repository is $GITHUB_REPOSITORY"
-
-      - name: Show Current Branch
-        run: echo "Branch is $GITHUB_REF_NAME"
+      - name: Run a simple check
+        run: echo "GitHub Actions is working!"
